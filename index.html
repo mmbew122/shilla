@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>نور التلاوة | برنامج القرآن الكريم</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1b2742;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #24324f;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    header {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.45rem; }
+    header p { margin: 6px 0 0; font-size: 0.85rem; color: #a7f3d0; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    select, input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--accent); color: #05261c; flex: 1; }
+    .btn-gold { background: var(--gold); color: #1f1402; }
+    .btn-sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    audio { width: 100%; margin-top: 10px; border-radius: 10px; }
+    .times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
+    @media (max-width: 520px) { .times { grid-template-columns: repeat(3, 1fr); } }
+    .time-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; }
+    .time-box .n { font-size: 0.8rem; color: var(--muted); }
+    .time-box .t { font-size: 0.98rem; font-weight: 800; margin-top: 4px; }
+    .dhikr { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab { flex: 1; min-width: 100px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
+    .tab.active { background: var(--accent); color: #05261c; border-color: var(--accent); }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #0f172a; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 4px;
+    }
+    .nav button { background: none; color: var(--muted); font-size: 0.8rem; }
+    .nav button.active { color: var(--accent); }
+    .sec { display: none; }
+    .sec.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>نور التلاوة</h1>
+    <p id="locStatus">جاري تحديد الموقع لمواقيت الصلاة...</p>
+  </header>
+
+  <div class="wrap">
+    <section id="sec-quran" class="sec active">
+      <div class="card">
+        <h2>
+          <span>المصحف الكامل (114 سورة)</span>
+          <span id="sheikhCount" style="font-size:0.82rem; color:#34d399;">100+ شيخ</span>
+        </h2>
+
+        <label>ابحث عن شيخ أو قارئ:</label>
+        <input id="sheikhSearch" placeholder="اكتب اسم الشيخ (مثال: المنشاوي، العفاسي، السديس، نعينع)..." oninput="renderSheikhs()" />
+
+        <label>اختر الشيخ / القارئ:</label>
+        <select id="sheikhSelect" onchange="savePrefs()"></select>
+
+        <label>ابحث عن سورة:</label>
+        <input id="surahSearch" placeholder="اكتب اسم السورة أو رقمها (مثال: الكهف، يس، 67)..." oninput="renderSurahs()" />
+
+        <label>اختر السورة:</label>
+        <select id="surahSelect"></select>
+
+        <div class="row">
+          <button class="btn-primary" onclick="playSurah()">تشغيل التلاوة</button>
+          <button class="btn-sec" onclick="prevSurah()">السابقة</button>
+          <button class="btn-sec" onclick="nextSurah()">التالية</button>
+        </div>
+
+        <audio id="player" controls onended="nextSurah()"></audio>
+        <div class="note" id="nowPlaying">جاهز للتشغيل — ينتقل تلقائيًا إلى السورة التالية.</div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>مواقيت الصلاة</span>
+          <button class="btn-gold" style="padding:6px 10px; font-size:0.78rem;" onclick="enableAlerts()">تفعيل تنبيه احتياطي</button>
+        </h2>
+        <div class="times" id="timesGrid">
+          <div class="time-box"><div class="n">الفجر</div><div class="t">--:--</div></div>
+          <div class="time-box"><div class="n">الظهر</div><div class="t">--:--</div></div>
+          <div class="time-box"><div class="n">العصر</div><div class="t">--:--</div></div>
+          <div class="time-box"><div class="n">المغرب</div><div class="t">--:--</div></div>
+          <div class="time-box"><div class="n">العشاء</div><div class="t">--:--</div></div>
+        </div>
+        <div class="note" id="alertNote">ملاحظة: على آيفون، إشعارات الويب تنبيه احتياطي فقط ولا تضمن أذانًا كاملاً في الخلفية.</div>
+      </div>
+    </section>
+
+    <section id="sec-adhkar" class="sec">
+      <div class="card">
+        <h2>أذكار الصباح والمساء وبعد الصلاة</h2>
+        <div class="tabs">
+          <button class="tab active" id="tabM" onclick="switchAdhkar('morning')">الصباح</button>
+          <button class="tab" id="tabE" onclick="switchAdhkar('evening')">المساء</button>
+          <button class="tab" id="tabP" onclick="switchAdhkar('afterPrayer')">بعد الصلاة</button>
+        </div>
+        <div id="adhkarBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="showTab('quran', this)">القرآن والمواقيت</button>
+    <button onclick="showTab('adhkar', this)">الأذكار</button>
+  </nav>
+
+  <script>
+    const SURAHS = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    const SHEIKHS = [
+      { name: "أحمد نعينع", url: "https://server11.mp3quran.net/ahmad_nu/" },
+      { name: "عبد الباسط عبد الصمد (مرتل)", url: "https://server7.mp3quran.net/basit/" },
+      { name: "عبد الباسط عبد الصمد (مجوّد)", url: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/" },
+      { name: "محمد صديق المنشاوي (مرتل)", url: "https://server10.mp3quran.net/minsh/" },
+      { name: "محمد صديق المنشاوي (مجوّد)", url: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/" },
+      { name: "محمد صديق المنشاوي (المصحف المعلم)", url: "https://server10.mp3quran.net/minsh/moalam/" },
+      { name: "محمود خليل الحصري (مرتل)", url: "https://server13.mp3quran.net/husr/" },
+      { name: "محمود خليل الحصري (مجوّد)", url: "https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/" },
+      { name: "محمود خليل الحصري (المصحف المعلم)", url: "https://server13.mp3quran.net/husr/moalam/" },
+      { name: "مصطفى إسماعيل", url: "https://server8.mp3quran.net/mustafa/" },
+      { name: "محمود علي البنا", url: "https://server8.mp3quran.net/banna/" },
+      { name: "محمد رفعت", url: "https://server14.mp3quran.net/refat/" },
+      { name: "كامل يوسف البهتيمي", url: "https://server16.mp3quran.net/bahtimi/" },
+      { name: "عبد الرحمن السديس", url: "https://server11.mp3quran.net/sds/" },
+      { name: "سعود الشريم", url: "https://server7.mp3quran.net/shur/" },
+      { name: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/" },
+      { name: "ياسر الدوسري", url: "https://server11.mp3quran.net/yasser/" },
+      { name: "بندر بليلة", url: "https://server6.mp3quran.net/balilah/" },
+      { name: "عبد الله علي جابر", url: "https://server11.mp3quran.net/a_jbr/" },
+      { name: "علي الحذيفي", url: "https://server9.mp3quran.net/hthfi/" },
+      { name: "صلاح البدير", url: "https://server6.mp3quran.net/s_bud/" },
+      { name: "خالد القحطاني", url: "https://server10.mp3quran.net/qht/" },
+      { name: "ناصر القطامي", url: "https://server6.mp3quran.net/qtm/" },
+      { name: "إدريس أبكر", url: "https://server6.mp3quran.net/abkr/" },
+      { name: "فارس عباد", url: "https://server8.mp3quran.net/frs_a/" },
+      { name: "مشاري راشد العفاسي", url: "https://server8.mp3quran.net/afs/" },
+      { name: "سعد الغامدي", url: "https://server7.mp3quran.net/s_gmd/" },
+      { name: "أبو بكر الشاطري", url: "https://server11.mp3quran.net/shatri/" },
+      { name: "أحمد بن علي العجمي", url: "https://server10.mp3quran.net/ajm/" },
+      { name: "خليفة الطنيجي", url: "https://server12.mp3quran.net/tnjy/" },
+      { name: "هاني الرفاعي", url: "https://server8.mp3quran.net/paired/" },
+      { name: "توفيق الصائغ", url: "https://server6.mp3quran.net/twfeeq/" },
+      { name: "محمد أيوب", url: "https://server8.mp3quran.net/ayyub/" },
+      { name: "محمد جبريل", url: "https://server8.mp3quran.net/jbrl/" },
+      { name: "زكي داغستاني", url: "https://server9.mp3quran.net/zaki/" },
+      { name: "عبد الولي الأركاني", url: "https://server6.mp3quran.net/arkani/" },
+      { name: "وديع اليمني", url: "https://server6.mp3quran.net/wdee3/" },
+      { name: "رعد محمد الكردي", url: "https://server6.mp3quran.net/kurdi/" },
+      { name: "إسلام صبحي", url: "https://server14.mp3quran.net/islam/" },
+      { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/" },
+      { name: "منصور السالمي", url: "https://server14.mp3quran.net/mansor/" },
+      { name: "ماجد الزامل", url: "https://server9.mp3quran.net/zaml/" },
+      { name: "عبد الله بصفر", url: "https://server6.mp3quran.net/bsfr/" },
+      { name: "عبد المحسن القاسم", url: "https://server8.mp3quran.net/qasm/" },
+      { name: "محمد اللحيدان", url: "https://server8.mp3quran.net/lhdan/" },
+      { name: "صالح آل طالب", url: "https://server9.mp3quran.net/tlb/" },
+      { name: "عادل الكلباني", url: "https://server8.mp3quran.net/hthfi/" },
+      { name: "أحمد الطرابلسي", url: "https://server10.mp3quran.net/trabulsi/" },
+      { name: "محمود الشيمي", url: "https://server10.mp3quran.net/sheimy/" },
+      { name: "سعيد الرمضاني", url: "https://server12.mp3quran.net/rmdn/" },
+      { name: "عبد الرشيد صوفي", url: "https://server16.mp3quran.net/soufi/" },
+      { name: "ياسر المزروعي", url: "https://server11.mp3quran.net/mzr/" },
+      { name: "عبد الله الخلف", url: "https://server14.mp3quran.net/khalf/" },
+      { name: "عبد الله الموسى", url: "https://server14.mp3quran.net/mousa/" },
+      { name: "عبد العزيز الأحمد", url: "https://server11.mp3quran.net/a_ahmad/" },
+      { name: "عمر القزابري", url: "https://server9.mp3quran.net/qazabri/" },
+      { name: "يونس أسويلص", url: "https://server16.mp3quran.net/younes/" },
+      { name: "رشيد عتيق", url: "https://server14.mp3quran.net/rashid/" },
+      { name: "إبراهيم الأخضر", url: "https://server6.mp3quran.net/akdr/" },
+      { name: "جمال شاكر عبد الله", url: "https://server6.mp3quran.net/jamal/" },
+      { name: "حاتم فريد الواعر", url: "https://server11.mp3quran.net/hatem/" },
+      { name: "خالد الجليل", url: "https://server10.mp3quran.net/jleel/" },
+      { name: "دعيج الخليفة", url: "https://server12.mp3quran.net/duaij/" },
+      { name: "رامي الدعيس", url: "https://server6.mp3quran.net/rami/" },
+      { name: "زكريا حمامة", url: "https://server9.mp3quran.net/z_hmama/" },
+      { name: "سالم الرويلي", url: "https://server14.mp3quran.net/s_ro/" },
+      { name: "سامي الدوسري", url: "https://server14.mp3quran.net/s_dosari/" },
+      { name: "سعد العتيق", url: "https://server14.mp3quran.net/s_atq/" },
+      { name: "سعود الفايز", url: "https://server14.mp3quran.net/s_fayez/" },
+      { name: "سهل ياسين", url: "https://server6.mp3quran.net/shl/" },
+      { name: "شيرزاد عبد الرحمن طاهر", url: "https://server12.mp3quran.net/taher/" },
+      { name: "صابر عبد الحكم", url: "https://server12.mp3quran.net/hkm/" },
+      { name: "صلاح الهاشم", url: "https://server12.mp3quran.net/s_hashim/" },
+      { name: "طارق دعوب", url: "https://server10.mp3quran.net/wd/tariq/" },
+      { name: "عادل ريان", url: "https://server8.mp3quran.net/ryan/" },
+      { name: "عبد الباري الثبيتي", url: "https://server6.mp3quran.net/thubti/" },
+      { name: "عبد الباري محمد", url: "https://server12.mp3quran.net/bari/" },
+      { name: "عبد الرحمن العوسي", url: "https://server6.mp3quran.net/aloosi/" },
+      { name: "عبد العزيز الزهراني", url: "https://server9.mp3quran.net/zahrani/" },
+      { name: "عبد الله الكندري", url: "https://server10.mp3quran.net/nk/" },
+      { name: "عبد الله المطرود", url: "https://server8.mp3quran.net/mtrod/" },
+      { name: "عبد الله عواد الجهني", url: "https://server13.mp3quran.net/jhn/" },
+      { name: "عبد المجيد الأركاني", url: "https://server14.mp3quran.net/m_arkani/" },
+      { name: "عبد الهادي كناكري", url: "https://server6.mp3quran.net/kanakeri/" },
+      { name: "علي حجاج السويسي", url: "https://server9.mp3quran.net/hajjaj/" },
+      { name: "عماد زهير حافظ", url: "https://server6.mp3quran.net/hafiz/" },
+      { name: "عمر الدريويز", url: "https://server11.mp3quran.net/droeiz/" },
+      { name: "فهد العتيبي", url: "https://server11.mp3quran.net/fahad/" },
+      { name: "فهد الكندري", url: "https://server11.mp3quran.net/kndri/" },
+      { name: "ماجد العنزي", url: "https://server12.mp3quran.net/m_enezi/" },
+      { name: "مالك شيبة الحمد", url: "https://server12.mp3quran.net/shaibat/" },
+      { name: "ماهر شخاشيرو", url: "https://server10.mp3quran.net/shakshero/" },
+      { name: "محمد الرشيد", url: "https://server10.mp3quran.net/m_rasheed/" },
+      { name: "محمد الطبلاوي", url: "https://server12.mp3quran.net/tblawi/" },
+      { name: "محمد عبد الكريم", url: "https://server12.mp3quran.net/m_akrm/" },
+      { name: "محمود الرفاعي", url: "https://server11.mp3quran.net/m_rifai/" },
+      { name: "مفتاح السلطني", url: "https://server5.mp3quran.net/sult/" },
+      { name: "موسى بلال", url: "https://server11.mp3quran.net/bilal/" },
+      { name: "نبيل الرفاعي", url: "https://server9.mp3quran.net/nabil/" },
+      { name: "نعمة الحسان", url: "https://server8.mp3quran.net/namh/" },
+      { name: "هيثم الجدعاني", url: "https://server16.mp3quran.net/h_jadaani/" },
+      { name: "وليد النائحي", url: "https://server9.mp3quran.net/waleed/" },
+      { name: "ياسر القرشي", url: "https://server9.mp3quran.net/y_qurashi/" },
+      { name: "يحيى حوا", url: "https://server12.mp3quran.net/yahya/" }
+    ];
+
+    const ADHKAR = {
+      morning: [
+        { t: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", c: 1 },
+        { t: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت وإليك النشور.", c: 1 },
+        { t: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت...", c: 1 },
+        { t: "اللهم إني أصبحت أشهدك وأشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك.", c: 4 },
+        { t: "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", c: 1 },
+        { t: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", c: 3 },
+        { t: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", c: 7 },
+        { t: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", c: 3 },
+        { t: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", c: 3 },
+        { t: "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", c: 1 },
+        { t: "أصبحنا وأصبح الملك لله رب العالمين، اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهداه.", c: 1 },
+        { t: "سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", c: 3 },
+        { t: "اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا.", c: 1 },
+        { t: "أستغفر الله وأتوب إليه.", c: 100 },
+        { t: "سبحان الله وبحمده.", c: 100 }
+      ],
+      evening: [
+        { t: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", c: 1 },
+        { t: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت وإليك المصير.", c: 1 },
+        { t: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت...", c: 1 },
+        { t: "اللهم إني أمسيت أشهدك وأشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك.", c: 4 },
+        { t: "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", c: 1 },
+        { t: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", c: 3 },
+        { t: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", c: 7 },
+        { t: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", c: 3 },
+        { t: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", c: 3 },
+        { t: "أعوذ بكلمات الله التامات من شر ما خلق.", c: 3 },
+        { t: "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال.", c: 1 },
+        { t: "سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", c: 3 },
+        { t: "أستغفر الله وأتوب إليه.", c: 100 },
+        { t: "سبحان الله وبحمده.", c: 100 }
+      ],
+      afterPrayer: [
+        { t: "أستغفر الله (ثلاثًا)، اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.", c: 1 },
+        { t: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", c: 1 },
+        { t: "اللهم أعني على ذكرك وشكرك وحسن عبادتك.", c: 1 },
+        { t: "سبحان الله.", c: 33 },
+        { t: "الحمد لله.", c: 33 },
+        { t: "الله أكبر.", c: 33 },
+        { t: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير (تمام المائة).", c: 1 }
+      ]
+    };
+
+    const PRAYERS = [
+      { k: "Fajr", ar: "الفجر" },
+      { k: "Dhuhr", ar: "الظهر" },
+      { k: "Asr", ar: "العصر" },
+      { k: "Maghrib", ar: "المغرب" },
+      { k: "Isha", ar: "العشاء" }
+    ];
+
+    let adhkarMode = "morning";
+    let counts = JSON.parse(localStorage.getItem("noor_adhkar_counts") || "{}");
+    let timings = {};
+    let alerted = new Set();
+
+    function showTab(tab, btn) {
+      document.querySelectorAll(".sec").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function normalizeAr(s) {
+      return s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+    }
+
+    function renderSheikhs() {
+      const q = normalizeAr(document.getElementById("sheikhSearch").value.trim().toLowerCase());
+      const sel = document.getElementById("sheikhSelect");
+      const saved = localStorage.getItem("noor_sheikh_url");
+      sel.innerHTML = "";
+      let count = 0;
+      SHEIKHS.forEach((s) => {
+        if (!q || normalizeAr(s.name.toLowerCase()).includes(q)) {
+          const o = document.createElement("option");
+          o.value = s.url;
+          o.textContent = s.name;
+          o.dataset.name = s.name;
+          sel.appendChild(o);
+          count++;
+        }
+      });
+      document.getElementById("sheikhCount").textContent = `${count} شيخ`;
+      if (saved && [...sel.options].some(o => o.value === saved)) sel.value = saved;
+    }
+
+    function savePrefs() {
+      const sel = document.getElementById("sheikhSelect");
+      if (sel.value) localStorage.setItem("noor_sheikh_url", sel.value);
+    }
+
+    function renderSurahs() {
+      const q = normalizeAr(document.getElementById("surahSearch").value.trim());
+      const sel = document.getElementById("surahSelect");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      SURAHS.forEach((name, i) => {
+        const code = String(i + 1).padStart(3, "0");
+        if (!q || normalizeAr(name).includes(q) || String(i + 1) === q) {
+          const o = document.createElement("option");
+          o.value = code;
+          o.textContent = `${i + 1}. سورة ${name}`;
+          sel.appendChild(o);
+        }
+      });
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+    }
+
+    function playSurah() {
+      const selS = document.getElementById("sheikhSelect");
+      const baseUrl = selS.value;
+      const sheikhName = selS.options[selS.selectedIndex]?.dataset.name || "";
+      const code = document.getElementById("surahSelect").value;
+      if (!baseUrl || !code) return;
+      const idx = Number(code) - 1;
+      const player = document.getElementById("player");
+      player.src = baseUrl + code + ".mp3";
+      document.getElementById("nowPlaying").textContent = `سورة ${SURAHS[idx]} — ${sheikhName}`;
+      player.play().catch(() => alert("تأكد من الاتصال بالإنترنت أو جرّب شيخًا آخر."));
+    }
+
+    function nextSurah() {
+      const sel = document.getElementById("surahSelect");
+      if (sel.selectedIndex < sel.options.length - 1) {
+        sel.selectedIndex += 1;
+        playSurah();
+      }
+    }
+
+    function prevSurah() {
+      const sel = document.getElementById("surahSelect");
+      if (sel.selectedIndex > 0) {
+        sel.selectedIndex -= 1;
+        playSurah();
+      }
+    }
+
+    function switchAdhkar(mode) {
+      adhkarMode = mode;
+      document.getElementById("tabM").classList.toggle("active", mode === "morning");
+      document.getElementById("tabE").classList.toggle("active", mode === "evening");
+      document.getElementById("tabP").classList.toggle("active", mode === "afterPrayer");
+      renderAdhkar();
+    }
+
+    function renderAdhkar() {
+      const box = document.getElementById("adhkarBox");
+      const list = ADHKAR[adhkarMode] || [];
+      box.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button class="btn-sec" onclick="resetAdhkar()">تصفير العداد</button></div>`;
+      list.forEach((item, i) => {
+        const k = `${adhkarMode}_${i}`;
+        const cur = counts[k] || 0;
+        box.innerHTML += `
+          <div class="dhikr">
+            <div>${item.t}</div>
+            <div class="dhikr-foot">
+              <span style="color:var(--gold);font-weight:700">${cur}/${item.c}</span>
+              <button class="btn-primary" style="flex:0" onclick="incAdhkar('${k}',${item.c})">سبّح</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function incAdhkar(k, max) {
+      counts[k] = Math.min(max, (counts[k] || 0) + 1);
+      localStorage.setItem("noor_adhkar_counts", JSON.stringify(counts));
+      renderAdhkar();
+    }
+
+    function resetAdhkar() {
+      Object.keys(counts).forEach(k => { if (k.startsWith(adhkarMode + "_")) delete counts[k]; });
+      localStorage.setItem("noor_adhkar_counts", JSON.stringify(counts));
+      renderAdhkar();
+    }
+
+    function loadTimes(lat, lon, label) {
+      document.getElementById("locStatus").textContent = `الموقع: ${label}`;
+      fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=5`)
+        .then(r => r.json())
+        .then(d => {
+          timings = d.data.timings;
+          const grid = document.getElementById("timesGrid");
+          grid.innerHTML = "";
+          PRAYERS.forEach(p => {
+            const t = (timings[p.k] || "--:--").split(" ")[0];
+            timings[p.k] = t;
+            grid.innerHTML += `<div class="time-box"><div class="n">${p.ar}</div><div class="t">${t}</div></div>`;
+          });
+        })
+        .catch(() => {
+          document.getElementById("locStatus").textContent = "تعذر تحميل المواقيت.";
+        });
+    }
+
+    function enableAlerts() {
+      if (!("Notification" in window)) return alert("المتصفح لا يدعم الإشعارات.");
+      Notification.requestPermission().then(p => {
+        document.getElementById("alertNote").textContent =
+          p === "granted" ? "تم تفعيل التنبيه الاحتياطي (أثناء فتح الصفحة)." : "لم يتم السماح بالإشعارات.";
+      });
+    }
+
+    setInterval(() => {
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const day = now.toISOString().slice(0, 10);
+      PRAYERS.forEach(p => {
+        const key = `${day}_${p.k}`;
+        if (timings[p.k] === hm && !alerted.has(key)) {
+          alerted.add(key);
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("نور التلاوة", { body: `حان الآن موعد صلاة ${p.ar}` });
+          }
+        }
+      });
+    }, 20000);
+
+    renderSheikhs();
+    renderSurahs();
+    renderAdhkar();
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => loadTimes(pos.coords.latitude, pos.coords.longitude, "موقعك الحالي"),
+        () => loadTimes(29.3084, 30.8428, "الفيوم، مصر")
+      );
+    } else {
+      loadTimes(29.3084, 30.8428, "الفيوم، مصر");
+    }
+  </script>
+</body>
+</html>
