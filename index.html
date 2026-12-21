@@ -3,97 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#080d0c" />
   <title>نور التلاوة | برنامج القرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: rgba(19, 28, 49, 0.88);
-      --card-2: rgba(27, 39, 66, 0.9);
-      --accent: #10b981;
-      --gold: #f59e0b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(148, 163, 184, 0.25);
+      --bg: #080d0c;
+      --bg-2: #0d1614;
+      --card: rgba(16, 27, 24, 0.92);
+      --card-2: rgba(21, 36, 32, 0.94);
+      --gold: #d4af37;
+      --gold-light: #f3d77c;
+      --gold-dark: #9c7a1c;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --text: #faf6eb;
+      --muted: #b7ad93;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 92px;
       min-height: 100dvh;
-      background:
-        linear-gradient(180deg, rgba(6, 78, 59, 0.72) 0%, rgba(11, 17, 32, 0.92) 45%, rgba(11, 17, 32, 0.98) 100%),
-        url("./minaret.jpeg") center top / cover fixed no-repeat,
-        #0b1120;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at top center, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(8, 13, 12, 0.72) 0%, rgba(8, 13, 12, 0.94) 55%, rgba(8, 13, 12, 0.99) 100%),
+        url("./minaret.jpg");
+      background-size: 100% 100%, 42px 42px, 42px 42px, 100% 100%, cover;
+      background-position: center top, 0 0, 0 0, center top, center top;
+      background-attachment: fixed;
     }
     header {
       background:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(11, 17, 32, 0.92) 100%),
-        url("./minaret.jpeg") center 30% / cover no-repeat;
-      padding: 28px 16px 22px;
+        linear-gradient(180deg, rgba(16, 27, 24, 0.85) 0%, rgba(8, 13, 12, 0.96) 100%),
+        url("./minaret.jpg") center 30% / cover no-repeat;
+      padding: 24px 16px 18px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--gold-border);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
     }
-    header h1 { margin: 0; font-size: 1.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.75); }
-    header p { margin: 6px 0 0; font-size: 0.85rem; color: #a7f3d0; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+    header h1 {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+    .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px; }
+
+    /* الإطار الذهبي بالتراث الإسلامي */
     .card {
-      background: var(--card);
+      position: relative;
+      background: linear-gradient(160deg, var(--card-2) 0%, var(--card) 100%);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow:
+        0 0 0 4px rgba(8, 13, 12, 0.82),
+        0 0 0 5px rgba(212, 175, 55, 0.22),
+        0 10px 28px rgba(0, 0, 0, 0.45);
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .card::before, .card::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.8rem;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .card::before { top: 6px; right: 10px; }
+    .card::after { top: 6px; left: 10px; }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: "Amiri", serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--gold-light); margin-bottom: 5px; font-weight: 600; }
     select, input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      background: var(--bg-2);
       color: var(--text);
-      font-size: 0.95rem;
+      font-family: inherit;
+      font-size: 0.94rem;
       margin-bottom: 10px;
+      outline: none;
     }
+    select:focus, input:focus { border-color: var(--gold-light); box-shadow: 0 0 0 3px var(--gold-soft); }
+
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     button {
-      border: none;
+      border: 1px solid var(--gold-border);
       border-radius: 10px;
       padding: 10px 14px;
+      font-family: inherit;
       font-weight: 700;
       cursor: pointer;
       font-size: 0.9rem;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .btn-primary { background: var(--accent); color: #05261c; flex: 1; }
-    .btn-gold { background: var(--gold); color: #1f1402; }
-    .btn-sec { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    audio { width: 100%; margin-top: 10px; border-radius: 10px; }
+    button:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #141004;
+      border-color: var(--gold-light);
+      flex: 1;
+    }
+    .btn-gold { background: var(--gold-soft); color: var(--gold-light); }
+    .btn-sec { background: var(--bg-2); color: var(--gold-light); }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 10px;
+      filter: sepia(35%) hue-rotate(8deg) saturate(140%);
+    }
+
     .times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; }
     @media (max-width: 520px) { .times { grid-template-columns: repeat(3, 1fr); } }
-    .time-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; }
+    .time-box {
+      background: var(--bg-2);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 10px 6px;
+      box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.08);
+    }
     .time-box .n { font-size: 0.8rem; color: var(--muted); }
-    .time-box .t { font-size: 0.98rem; font-weight: 800; margin-top: 4px; }
-    .dhikr { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .dhikr-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .time-box .t { font-size: 1rem; font-weight: 800; margin-top: 4px; color: var(--gold-light); }
+
+    .dhikr {
+      background: var(--bg-2);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      font-family: "Amiri", serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+    }
+    .dhikr-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-family: "Cairo", sans-serif;
+    }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tab { flex: 1; min-width: 100px; background: var(--card-2); color: var(--muted); border: 1px solid var(--border); }
-    .tab.active { background: var(--accent); color: #05261c; border-color: var(--accent); }
+    .tab { flex: 1; min-width: 100px; background: var(--bg-2); color: var(--muted); border: 1px solid var(--gold-border); }
+    .tab.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #141004;
+      border-color: var(--gold-light);
+    }
     .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+    .site-footer {
+      text-align: center;
+      padding: 10px 8px 14px;
+      color: rgba(212, 175, 55, 0.55);
+      font-size: 9px;
+      letter-spacing: 0.25px;
+      user-select: none;
+    }
+
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(8, 13, 12, 0.96);
       backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid var(--gold-border);
       display: flex; justify-content: space-around; padding: 8px 4px;
       z-index: 30;
     }
-    .nav button { background: none; color: var(--muted); font-size: 0.8rem; }
-    .nav button.active { color: var(--accent); }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 0.86rem; }
+    .nav button.active { color: var(--gold-light); }
     .sec { display: none; }
     .sec.active { display: block; }
   </style>
@@ -109,7 +215,7 @@
       <div class="card">
         <h2>
           <span>المصحف الكامل (114 سورة)</span>
-          <span id="sheikhCount" style="font-size:0.82rem; color:#34d399;">100+ شيخ</span>
+          <span id="sheikhCount" style="font-family:'Cairo',sans-serif; font-size:0.82rem; color:var(--gold-light);">جاري التحميل...</span>
         </h2>
 
         <label>ابحث عن شيخ أو قارئ:</label>
@@ -161,6 +267,8 @@
         <div id="adhkarBox"></div>
       </div>
     </section>
+
+    <div class="site-footer">منشي الموقع Ziad</div>
   </div>
 
   <nav class="nav">
@@ -184,19 +292,19 @@
       "المسد","الإخلاص","الفلق","الناس"
     ];
 
-    const SHEIKHS = [
+    // قائمة أساسية مصحّحة من الروابط المعطلة/المكررة
+    let SHEIKHS = [
       { name: "أحمد نعينع", url: "https://server11.mp3quran.net/ahmad_nu/" },
       { name: "عبد الباسط عبد الصمد (مرتل)", url: "https://server7.mp3quran.net/basit/" },
       { name: "عبد الباسط عبد الصمد (مجوّد)", url: "https://server7.mp3quran.net/basit/Almusshaf-Al-Mojawwad/" },
       { name: "محمد صديق المنشاوي (مرتل)", url: "https://server10.mp3quran.net/minsh/" },
       { name: "محمد صديق المنشاوي (مجوّد)", url: "https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/" },
-      { name: "محمد صديق المنشاوي (المصحف المعلم)", url: "https://server10.mp3quran.net/minsh/moalam/" },
       { name: "محمود خليل الحصري (مرتل)", url: "https://server13.mp3quran.net/husr/" },
       { name: "محمود خليل الحصري (مجوّد)", url: "https://server13.mp3quran.net/husr/Almusshaf-Al-Mojawwad/" },
-      { name: "محمود خليل الحصري (المصحف المعلم)", url: "https://server13.mp3quran.net/husr/moalam/" },
       { name: "مصطفى إسماعيل", url: "https://server8.mp3quran.net/mustafa/" },
       { name: "محمود علي البنا", url: "https://server8.mp3quran.net/banna/" },
       { name: "محمد رفعت", url: "https://server14.mp3quran.net/refat/" },
+      { name: "محمد الطبلاوي", url: "https://server12.mp3quran.net/tblawi/" },
       { name: "كامل يوسف البهتيمي", url: "https://server16.mp3quran.net/bahtimi/" },
       { name: "عبد الرحمن السديس", url: "https://server11.mp3quran.net/sds/" },
       { name: "سعود الشريم", url: "https://server7.mp3quran.net/shur/" },
@@ -215,79 +323,41 @@
       { name: "أبو بكر الشاطري", url: "https://server11.mp3quran.net/shatri/" },
       { name: "أحمد بن علي العجمي", url: "https://server10.mp3quran.net/ajm/" },
       { name: "خليفة الطنيجي", url: "https://server12.mp3quran.net/tnjy/" },
-      { name: "هاني الرفاعي", url: "https://server8.mp3quran.net/paired/" },
+      { name: "هاني الرفاعي", url: "https://server8.mp3quran.net/hani/" },
       { name: "توفيق الصائغ", url: "https://server6.mp3quran.net/twfeeq/" },
       { name: "محمد أيوب", url: "https://server8.mp3quran.net/ayyub/" },
       { name: "محمد جبريل", url: "https://server8.mp3quran.net/jbrl/" },
-      { name: "زكي داغستاني", url: "https://server9.mp3quran.net/zaki/" },
       { name: "عبد الولي الأركاني", url: "https://server6.mp3quran.net/arkani/" },
       { name: "وديع اليمني", url: "https://server6.mp3quran.net/wdee3/" },
       { name: "رعد محمد الكردي", url: "https://server6.mp3quran.net/kurdi/" },
       { name: "إسلام صبحي", url: "https://server14.mp3quran.net/islam/" },
       { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/" },
       { name: "منصور السالمي", url: "https://server14.mp3quran.net/mansor/" },
-      { name: "ماجد الزامل", url: "https://server9.mp3quran.net/zaml/" },
       { name: "عبد الله بصفر", url: "https://server6.mp3quran.net/bsfr/" },
       { name: "عبد المحسن القاسم", url: "https://server8.mp3quran.net/qasm/" },
       { name: "محمد اللحيدان", url: "https://server8.mp3quran.net/lhdan/" },
       { name: "صالح آل طالب", url: "https://server9.mp3quran.net/tlb/" },
-      { name: "عادل الكلباني", url: "https://server8.mp3quran.net/hthfi/" },
+      { name: "عادل الكلباني", url: "https://server8.mp3quran.net/a_klb/" },
       { name: "أحمد الطرابلسي", url: "https://server10.mp3quran.net/trabulsi/" },
       { name: "محمود الشيمي", url: "https://server10.mp3quran.net/sheimy/" },
-      { name: "سعيد الرمضاني", url: "https://server12.mp3quran.net/rmdn/" },
       { name: "عبد الرشيد صوفي", url: "https://server16.mp3quran.net/soufi/" },
-      { name: "ياسر المزروعي", url: "https://server11.mp3quran.net/mzr/" },
-      { name: "عبد الله الخلف", url: "https://server14.mp3quran.net/khalf/" },
-      { name: "عبد الله الموسى", url: "https://server14.mp3quran.net/mousa/" },
-      { name: "عبد العزيز الأحمد", url: "https://server11.mp3quran.net/a_ahmad/" },
       { name: "عمر القزابري", url: "https://server9.mp3quran.net/qazabri/" },
       { name: "يونس أسويلص", url: "https://server16.mp3quran.net/younes/" },
-      { name: "رشيد عتيق", url: "https://server14.mp3quran.net/rashid/" },
       { name: "إبراهيم الأخضر", url: "https://server6.mp3quran.net/akdr/" },
-      { name: "جمال شاكر عبد الله", url: "https://server6.mp3quran.net/jamal/" },
       { name: "حاتم فريد الواعر", url: "https://server11.mp3quran.net/hatem/" },
       { name: "خالد الجليل", url: "https://server10.mp3quran.net/jleel/" },
-      { name: "دعيج الخليفة", url: "https://server12.mp3quran.net/duaij/" },
-      { name: "رامي الدعيس", url: "https://server6.mp3quran.net/rami/" },
-      { name: "زكريا حمامة", url: "https://server9.mp3quran.net/z_hmama/" },
-      { name: "سالم الرويلي", url: "https://server14.mp3quran.net/s_ro/" },
-      { name: "سامي الدوسري", url: "https://server14.mp3quran.net/s_dosari/" },
-      { name: "سعد العتيق", url: "https://server14.mp3quran.net/s_atq/" },
-      { name: "سعود الفايز", url: "https://server14.mp3quran.net/s_fayez/" },
       { name: "سهل ياسين", url: "https://server6.mp3quran.net/shl/" },
-      { name: "شيرزاد عبد الرحمن طاهر", url: "https://server12.mp3quran.net/taher/" },
-      { name: "صابر عبد الحكم", url: "https://server12.mp3quran.net/hkm/" },
-      { name: "صلاح الهاشم", url: "https://server12.mp3quran.net/s_hashim/" },
-      { name: "طارق دعوب", url: "https://server10.mp3quran.net/wd/tariq/" },
-      { name: "عادل ريان", url: "https://server8.mp3quran.net/ryan/" },
-      { name: "عبد الباري الثبيتي", url: "https://server6.mp3quran.net/thubti/" },
-      { name: "عبد الباري محمد", url: "https://server12.mp3quran.net/bari/" },
-      { name: "عبد الرحمن العوسي", url: "https://server6.mp3quran.net/aloosi/" },
-      { name: "عبد العزيز الزهراني", url: "https://server9.mp3quran.net/zahrani/" },
-      { name: "عبد الله الكندري", url: "https://server10.mp3quran.net/nk/" },
       { name: "عبد الله المطرود", url: "https://server8.mp3quran.net/mtrod/" },
       { name: "عبد الله عواد الجهني", url: "https://server13.mp3quran.net/jhn/" },
-      { name: "عبد المجيد الأركاني", url: "https://server14.mp3quran.net/m_arkani/" },
       { name: "عبد الهادي كناكري", url: "https://server6.mp3quran.net/kanakeri/" },
       { name: "علي حجاج السويسي", url: "https://server9.mp3quran.net/hajjaj/" },
       { name: "عماد زهير حافظ", url: "https://server6.mp3quran.net/hafiz/" },
-      { name: "عمر الدريويز", url: "https://server11.mp3quran.net/droeiz/" },
-      { name: "فهد العتيبي", url: "https://server11.mp3quran.net/fahad/" },
       { name: "فهد الكندري", url: "https://server11.mp3quran.net/kndri/" },
-      { name: "ماجد العنزي", url: "https://server12.mp3quran.net/m_enezi/" },
-      { name: "مالك شيبة الحمد", url: "https://server12.mp3quran.net/shaibat/" },
       { name: "ماهر شخاشيرو", url: "https://server10.mp3quran.net/shakshero/" },
-      { name: "محمد الرشيد", url: "https://server10.mp3quran.net/m_rasheed/" },
-      { name: "محمد الطبلاوي", url: "https://server12.mp3quran.net/tblawi/" },
       { name: "محمد عبد الكريم", url: "https://server12.mp3quran.net/m_akrm/" },
-      { name: "محمود الرفاعي", url: "https://server11.mp3quran.net/m_rifai/" },
-      { name: "مفتاح السلطني", url: "https://server5.mp3quran.net/sult/" },
-      { name: "موسى بلال", url: "https://server11.mp3quran.net/bilal/" },
+      { name: "مفتاح السلطني", url: "https://server14.mp3quran.net/sultani/" },
       { name: "نبيل الرفاعي", url: "https://server9.mp3quran.net/nabil/" },
       { name: "نعمة الحسان", url: "https://server8.mp3quran.net/namh/" },
-      { name: "هيثم الجدعاني", url: "https://server16.mp3quran.net/h_jadaani/" },
-      { name: "وليد النائحي", url: "https://server9.mp3quran.net/waleed/" },
-      { name: "ياسر القرشي", url: "https://server9.mp3quran.net/y_qurashi/" },
       { name: "يحيى حوا", url: "https://server12.mp3quran.net/yahya/" }
     ];
 
@@ -357,7 +427,34 @@
     }
 
     function normalizeAr(s) {
-      return s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+      return (s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي");
+    }
+
+    // دمج القائمة الأساسية مع جميع قراء mp3quran API المحدثين
+    async function loadExtraSheikhs() {
+      try {
+        const res = await fetch("https://mp3quran.net/api/v3/reciters?language=ar");
+        const data = await res.json();
+        const seen = new Set(SHEIKHS.map(s => s.url));
+        const seenNames = new Set(SHEIKHS.map(s => normalizeAr(s.name)));
+
+        (data.reciters || []).forEach(r => {
+          const best =
+            (r.moshaf || []).find(m => m.name.includes("حفص") && m.surah_total === 114) ||
+            (r.moshaf || []).slice().sort((a, b) => b.surah_total - a.surah_total)[0];
+          if (!best || !best.server) return;
+          const url = best.server.endsWith("/") ? best.server : best.server + "/";
+          const normName = normalizeAr(r.name);
+          if (!seen.has(url) && !seenNames.has(normName)) {
+            SHEIKHS.push({ name: r.name, url });
+            seen.add(url);
+            seenNames.add(normName);
+          }
+        });
+        renderSheikhs();
+      } catch {
+        // لو مفيش إنترنت يفضل شغال بالقائمة الأساسية
+      }
     }
 
     function renderSheikhs() {
@@ -412,7 +509,9 @@
       const player = document.getElementById("player");
       player.src = baseUrl + code + ".mp3";
       document.getElementById("nowPlaying").textContent = `سورة ${SURAHS[idx]} — ${sheikhName}`;
-      player.play().catch(() => alert("تأكد من الاتصال بالإنترنت أو جرّب شيخًا آخر."));
+      player.play().catch(() => {
+        document.getElementById("nowPlaying").textContent = `تعذر تشغيل سورة ${SURAHS[idx]} بصوت ${sheikhName} — جرّب شيخًا آخر.`;
+      });
     }
 
     function nextSurah() {
@@ -442,7 +541,7 @@
     function renderAdhkar() {
       const box = document.getElementById("adhkarBox");
       const list = ADHKAR[adhkarMode] || [];
-      box.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button class="btn-sec" onclick="resetAdhkar()">تصفير العداد</button></div>`;
+      box.innerHTML = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button class="btn-sec" onclick="resetAdhkar()">تصفير العداد</button></div>`;
       list.forEach((item, i) => {
         const k = `${adhkarMode}_${i}`;
         const cur = counts[k] || 0;
@@ -450,7 +549,7 @@
           <div class="dhikr">
             <div>${item.t}</div>
             <div class="dhikr-foot">
-              <span style="color:var(--gold);font-weight:700">${cur}/${item.c}</span>
+              <span style="color:var(--gold-light);font-weight:700">${cur}/${item.c}</span>
               <button class="btn-primary" style="flex:0" onclick="incAdhkar('${k}',${item.c})">سبّح</button>
             </div>
           </div>`;
@@ -512,6 +611,7 @@
     }, 20000);
 
     renderSheikhs();
+    loadExtraSheikhs();
     renderSurahs();
     renderAdhkar();
     if (navigator.geolocation) {
